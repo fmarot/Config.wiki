@@ -1,7 +1,7 @@
 * [Skype](www.skype.com) ou alors sudo apt-get install skype while activating "Canonical partner" as sofware source.
 * [Steam](http://store.steampowered.com/)
 * Firefox & nvidia drivers from distro
-* Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/) 
+* Virtualbox extension pack matching the installed Virtualbox version: [here]. Then import in "Preferences" --> "Extensions"
 * [Dropbox](https://www.dropbox.com/install)
 
 sudo apt-get install xbindkeys xbindkeys-config xvkbd 
@@ -18,7 +18,7 @@ sudo apt-get install grisbi hplip-gui
 * gparted kparted   wine     
 * kipi-plugins
 * gocr pour que gimp fasse de l'OCR
-
+* In order to have good sound in MP4 videos from Android (AMR) you have to remove : libopencore-amrwb0 (0.1.2-1)
 
 ## kde-config-grub2
 sudo apt-get kde-config-grub2
