@@ -2,7 +2,7 @@
 * [Steam](http://store.steampowered.com/)
 * Firefox & nvidia drivers from distro
 * Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/) 
-[Dropbox](https://www.dropbox.com/install)
+* [Dropbox](https://www.dropbox.com/install)
 
 sudo apt-get install xbindkeys xbindkeys-config xvkbd 
 
@@ -15,4 +15,10 @@ sudo apt-get install unison openssh-server
 sudo apt-get install grisbi hplip-gui
 
 # Optionnal
-sudo apt-get install gparted kde-config-grub2 wine
+sudo apt-get install gparted wine
+
+
+## kde-config-grub2
+sudo apt-get kde-config-grub2
+
+Don’t forget to inform KDM that you are using GRUB2 (it’s needed!). Just select ‘Grub2′ as your bootloader under ‘System Settings > Login Screen > Shutdown > Boot manager’
