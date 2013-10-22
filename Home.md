@@ -1,1 +1,1 @@
-Welcome to the Config wiki!
+[[Package install]]
