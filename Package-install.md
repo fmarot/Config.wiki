@@ -1,7 +1,7 @@
-[Skype](www.skype.com)
-[Steam](http://store.steampowered.com/)
-Firefox & nvidia drivers from distro
-Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/) 
+* [Skype](www.skype.com)
+* [Steam](http://store.steampowered.com/)
+* Firefox & nvidia drivers from distro
+* Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/) 
 dropbox
 
 
