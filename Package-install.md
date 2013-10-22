@@ -2,15 +2,17 @@
 * [Steam](http://store.steampowered.com/)
 * Firefox & nvidia drivers from distro
 * Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/) 
-dropbox
-
+[Dropbox](https://www.dropbox.com/install)
 
 sudo apt-get install xbindkeys xbindkeys-config xvkbd 
+
 sudo apt-get install meld kompare vlc inotify-tools rdiff-backup 
+
 sudo apt-get install gimp filezilla p7zip-full
 
-? sudo apt-get install unison openssh-server 
+sudo apt-get install unison openssh-server 
 
-sudo apt-get install gparted 
-sudo apt-get install grisbi 
-sudo apt-get install hplip-gui kde-config-grub2 wine1.3 
+sudo apt-get install grisbi hplip-gui
+
+# Optionnal
+sudo apt-get install gparted kde-config-grub2 wine
