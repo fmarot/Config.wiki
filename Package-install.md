@@ -1,4 +1,4 @@
-* [Skype](www.skype.com)
+* [Skype](www.skype.com) ou alors sudo apt-get install skype while activating "Canonical partner" as sofware source.
 * [Steam](http://store.steampowered.com/)
 * Firefox & nvidia drivers from distro
 * Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/) 
@@ -14,8 +14,10 @@ sudo apt-get install unison openssh-server
 
 sudo apt-get install grisbi hplip-gui
 
-# Optionnal
-sudo apt-get install gparted wine
+## Optionnal
+* gparted kparted   wine     
+* kipi-plugins
+* gocr pour que gimp fasse de l'OCR
 
 
 ## kde-config-grub2
