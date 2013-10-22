@@ -1,7 +1,7 @@
 * [Skype](www.skype.com) ou alors sudo apt-get install skype while activating "Canonical partner" as sofware source.
 * [Steam](http://store.steampowered.com/)
 * Firefox & nvidia drivers from distro
-* Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/). Then import in "Preferences" --> "Extensions"
+* Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/). Then import in "Preferences" --> "Extensions". In order to have USB you may have to put yourself in the 'vboxusers' group
 * [Dropbox](https://www.dropbox.com/install)
 
 sudo apt-get install xbindkeys xbindkeys-config xvkbd 
