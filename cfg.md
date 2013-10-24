@@ -1,4 +1,4 @@
-`
+```
 
 ------------------------------------
 sudo kate /etc/hosts
@@ -244,4 +244,5 @@ watch grep \"cpu MHz\" /proc/cpuinfo
 
 Si erreur de X au chargement de KDE, effacer le .dmrc dans le repertoire /home/$user créé par une autre version de Ubuntu (sans doutes bootée récemment)
 
-`
+
+```
