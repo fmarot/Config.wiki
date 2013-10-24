@@ -14,6 +14,16 @@ sudo apt-get install unison openssh-server
 
 sudo apt-get install grisbi hplip-gui
 
+#### Need to change Ubuntu version Muon "software sources" for one supported by those PPA:
+
+Handbrake
+sudo add-apt-repository ppa:stebbins/handbrake-releases && sudo apt-get update && sudo apt-get install handbrake-cli handbrake-gtk libavcodec-extra-53
+
+Periscope
+sudo add-apt-repository ppa:patrick-dessalle/ppa
+sudo apt-get install python-periscope zenity
+
+
 ## Optionnal
 * gparted kparted   wine     
 * kipi-plugins
