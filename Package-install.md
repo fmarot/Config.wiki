@@ -14,6 +14,10 @@ sudo apt-get install unison openssh-server
 
 sudo apt-get install grisbi hplip-gui
 
+sudo apt-get install kuser (nouvelle GUI edition des users / groups pour KUbuntu)
+
+\=> kdesudo kuser      et se mettre dans le groups vboxusers pour avoir l'USB dans Virtualbox
+
 #### Need to change Ubuntu version Muon "software sources" for one supported by those PPA:
 ###### Handbrake
 sudo add-apt-repository ppa:stebbins/handbrake-releases && sudo apt-get update && sudo apt-get install handbrake-cli handbrake-gtk libavcodec-extra-53
