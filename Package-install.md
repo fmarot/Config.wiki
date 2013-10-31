@@ -16,7 +16,11 @@ sudo apt-get install grisbi hplip-gui
 
 sudo apt-get install kuser (nouvelle GUI edition des users / groups pour KUbuntu)
 
-\=> kdesudo kuser      et se mettre dans le groups vboxusers pour avoir l'USB dans Virtualbox
+=> kdesudo kuser      et se mettre dans le groups vboxusers pour avoir l'USB dans Virtualbox
+
+Play encrypted DVDs: [doc here](https://help.ubuntu.com/community/RestrictedFormats/PlayingDVDs)
+* sudo apt-get install libdvdread4
+* sudo /usr/share/doc/libdvdread4/install-css.sh
 
 #### Need to change Ubuntu version Muon "software sources" for one supported by those PPA:
 ###### Handbrake
