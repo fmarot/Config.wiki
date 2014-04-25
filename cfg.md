@@ -244,5 +244,28 @@ watch grep \"cpu MHz\" /proc/cpuinfo
 
 Si erreur de X au chargement de KDE, effacer le .dmrc dans le repertoire /home/$user créé par une autre version de Ubuntu (sans doutes bootée récemment)
 
+------------ How to merge 2 pdf with odd and even pages ---------------
+…with no scripting required.  You’ll need the pdftk package though.  Say you’ve got a PDF file that has a two-sided layout and you want to trim the pages.  You could do this with pdfnup — however, your file may cut off from the even pages what it adds to the odd ones.  What now?  The solution is simple:
 
+1. Use pdftk to split the file in even and odd pages seperately:
+
+pdftk in.pdf cat 1-endeven output out.even.pdf
+pdftk in.pdf cat 1-endodd output out.odd.pdf
+
+2. Now would be the time to apply some pdfnup trimming magic to the two new files.
+
+3. Use pdftk to burst these two files into single pages:
+
+pdftk out.odd.pdf burst output %04d_A_tomerge.pdf
+pdftk out.even.pdf burst output %04d_B_tomerge.pdf
+
+4. Use pdftk to merge the pages back into one file, e.g.:
+
+pdftk *_tomerge.pdf cat output out.pdf
+
+The important point here lies in step 3 when appending A or B to the odd and even page file names, because this allows glob sorting the pages like 0001_A.pdf 0001_B.pdf 0002_A.pdf 0002_B.pdf and so on.  I can’t believe I started to write a script before I realized how to solve this the simple way… 
+------------------------------
+How to reverse a PDF:
+# Assume in.pdf has 20 pages
+pdftk in.pdf cat 20-1 output out.pdf
 ```
