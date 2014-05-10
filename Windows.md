@@ -1,3 +1,4 @@
+# Install
 Pour supprimer les partitions à l'install de Windows (Vista)
 At the first setup screen (Language, Keyboard, etc.) press SHIFT+F10. This will open a command prompt window.
 Enter the following diskpart commands to create a partition.
@@ -17,3 +18,6 @@ but you need to check it first.)
 - format fs=ntfs quick
 
 Type Exit to leave Diskpart. Type Exit to close the command prompt.
+
+# Utilities
+Link shell extension ==> enable to create symlinks directly from explorer
