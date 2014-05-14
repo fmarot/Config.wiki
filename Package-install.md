@@ -40,3 +40,10 @@ sudo apt-get install python-periscope zenity
 sudo apt-get kde-config-grub2
 
 Don’t forget to inform KDM that you are using GRUB2 (it’s needed!). Just select ‘Grub2′ as your bootloader under ‘System Settings > Login Screen > Shutdown > Boot manager’
+
+## uShare (DLNA server)
+* https://bugs.launchpad.net/ubuntu/+source/ushare/+bug/228929
+* => create upstart script in /etc/init/upstart.conf with following content: https://launchpadlibrarian.net/130301803/ushare.conf
+* create symlink:  sudo ln -s /lib/init/upstart-job /etc/init.d/ushare
+* sudo vi /etc/ushare.conf
+ 
