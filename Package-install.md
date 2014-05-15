@@ -46,4 +46,5 @@ Don’t forget to inform KDM that you are using GRUB2 (it’s needed!). Just sel
 * => create upstart script in /etc/init/upstart.conf with following content: https://launchpadlibrarian.net/130301803/ushare.conf
 * create symlink:  sudo ln -s /lib/init/upstart-job /etc/init.d/ushare
 * sudo vi /etc/ushare.conf
+* https://bugs.launchpad.net/ubuntu/+source/ushare/+bug/228929
  
