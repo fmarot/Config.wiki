@@ -1,4 +1,6 @@
 ```
+To re-enable the right control in KUbuntu 14.04:
+http://askubuntu.com/a/468651/168924
 
 ------------------------------------
 sudo kate /etc/hosts
