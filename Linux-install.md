@@ -1,3 +1,12 @@
+### Gwenview is run instead of Dolphin to open a directory
+In KUbuntu 14.04, Firefox (and others) open Gwenview instead of Dolphin to open a directory.
+Solution is:
+`sudo vi /usr/share/applications/mimeinfo.cache`
+and make sure the following line is ordered as:
+`inode/directory=kde4-dolphin.desktop;kde4-gwenview.desktop;kde4-k4dirstat.desktop;`
+
+
+### Misc
 ```
 To re-enable the right control in KUbuntu 14.04:
 http://askubuntu.com/a/468651/168924
