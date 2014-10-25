@@ -8,7 +8,7 @@ sudo apt-get install xbindkeys xbindkeys-config xvkbd
 
 sudo apt-get install meld kompare vlc inotify-tools rdiff-backup 
 
-sudo apt-get install gimp filezilla p7zip-full
+sudo apt-get install gimp filezilla p7zip-full plasma-widget-milou 
 
 sudo apt-get install unison openssh-server 
 
