@@ -34,7 +34,7 @@ sudo apt-get install python-periscope zenity
 * gparted kparted   wine     
 * kipi-plugins
 * gocr pour que gimp fasse de l'OCR
-* In order to have good sound in MP4 videos from Android (AMR) you have to remove : libopencore-amrwb0 (0.1.2-1)
+* DEPRECATED In order to have good sound in MP4 videos from Android (AMR) you have to remove : libopencore-amrwb0 (0.1.2-1)
 
 ## kde-config-grub2
 sudo apt-get kde-config-grub2
