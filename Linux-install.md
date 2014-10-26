@@ -19,7 +19,6 @@ sudo kate /etc/hosts
 192.168.0.2	violaine
 192.168.0.4	fra-laptop
 192.168.0.101	printer
-91.121.117.152  teamtter.com
 
 
 ----------------------------------
