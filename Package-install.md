@@ -27,9 +27,12 @@ Install french dictionnary and grammatical checks on an english Ubuntu:
 * http://www.dicollecte.org/grammalecte/telecharger.php
 
 ### Problems & solutions
-to solve colorized/blue videos in Gwenview, change the video backend
-sudo apt-get install phonon-backend-vlc
-then make sure it's selected first in Settings -> Multimedia -> Audio & Video settings -> Backend -> VLC
+ to solve colorized/blue videos in Gwenview, change the video backend
+ sudo apt-get install phonon-backend-vlc
+ then make sure it's selected first in Settings -> Multimedia -> Audio & Video settings -> Backend -> VLC
+
+ PDFshuffler can t write some PDF (error: "EOF marker not found"). You have to patch pyPDF as described here:
+ https://bugs.launchpad.net/ubuntu/+source/pdfshuffler/+bug/656382
 
 #### Need to change Ubuntu version Muon "software sources" for one supported by those PPA:
 ###### Handbrake
