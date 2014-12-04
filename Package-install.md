@@ -22,6 +22,10 @@ Play encrypted DVDs: [doc here](https://help.ubuntu.com/community/RestrictedForm
 * sudo apt-get install libdvdread4
 * sudo /usr/share/doc/libdvdread4/install-css.sh
 
+Install french dictionnary and grammatical checks on an english Ubuntu:
+* http://extensions.libreoffice.org/extension-center/dictionnaires-francais
+* http://www.dicollecte.org/grammalecte/telecharger.php
+
 ### Problems & solutions
 to solve colorized/blue videos in Gwenview, change the video backend
 sudo apt-get install phonon-backend-vlc
