@@ -22,6 +22,11 @@ Play encrypted DVDs: [doc here](https://help.ubuntu.com/community/RestrictedForm
 * sudo apt-get install libdvdread4
 * sudo /usr/share/doc/libdvdread4/install-css.sh
 
+### Problems & solutions
+to solve colorized/blue videos in Gwenview, change the video backend
+sudo apt-get install phonon-backend-vlc
+then make sure it's selected first in Settings -> Multimedia -> Audio & Video settings -> Backend -> VLC
+
 #### Need to change Ubuntu version Muon "software sources" for one supported by those PPA:
 ###### Handbrake
 sudo add-apt-repository ppa:stebbins/handbrake-releases && sudo apt-get update && sudo apt-get install handbrake-cli handbrake-gtk libavcodec-extra-53
