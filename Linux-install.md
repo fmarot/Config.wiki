@@ -30,7 +30,7 @@ ou sudo grub-install /dev/sdb
 
 KDE - numlock on startup: K-Menu->System Setting->Keyboard -> "NumLock on KDE Startup"
 
-
+#### bashrc
 kdesudo kate /etc/bash.bashrc
 
 	export ANT_HOME="/media/Data2/Dev/Libs/ant"
@@ -50,88 +50,75 @@ kdesudo kate /etc/bash.bashrc
 	export EASYANT_HOME="/media/Data2/Dev/Libs/easy-ant/"
 	export PATH="$ANT_BIN:$GROOVY_BIN:$JAVA_BIN:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:$GRAILS_BIN:$M2:$ANDROID_SDK_TOOLS:$APPENGINE_HOME:$EASYANT_HOME"
 
----------------------------------------------------------
+#### etc/environment
 Pour que Groovy soit pris en compte quand on lance groovy depuis un script sh (par exemple monitorMtab.sh):
-
-sudo gedit /etc/environment
 kdesudo kate /etc/environment
+	ANT_HOME="/media/Data2/Dev/Libs/ant"
+	ANT_BIN="/media/Data2/Dev/Libs/ant/bin"
+	GROOVY_HOME="/media/Data2/Dev/Libs/groovy"
+	GROOVY_BIN="/media/Data2/Dev/Libs/groovy/bin"
+	JAVA_HOME="/media/Data2/Dev/Libs/java"
+	#JAVA_HOME="/media/Data2/Dev/Libs/JDK/jdk1.7.0/"
+	JAVA_BIN="/media/Data2/Dev/Libs/java/bin"
+	#JAVA_BIN="/media/Data2/Dev/Libs/JDK/jdk1.7.0/bin"
+	GRAILS_HOME="/media/Data2/Dev/Libs/grails"
+	GRAILS_BIN="/media/Data2/Dev/Libs/grails/bin"
+	M2_HOME="/media/Data2/Dev/Libs/maven"
+	M2="/media/Data2/Dev/Libs/maven/bin"
+	EASYANT_HOME=/media/Data2/Dev/Libs/easy-ant/
+	PATH="/media/Data2/Dev/Libs/ant/bin:/media/Data2/Dev/Libs/groovy/bin:/media/Data2/Dev/Libs/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/media/Data2/Dev/Libs/grails/bin:/media/Data2/Dev/Libs/maven/bin:/media/Data2/Dev/Libs/easy-ant/"
 
-ANT_HOME="/media/Data2/Dev/Libs/ant"
-ANT_BIN="/media/Data2/Dev/Libs/ant/bin"
-GROOVY_HOME="/media/Data2/Dev/Libs/groovy"
-GROOVY_BIN="/media/Data2/Dev/Libs/groovy/bin"
-JAVA_HOME="/media/Data2/Dev/Libs/java"
-#JAVA_HOME="/media/Data2/Dev/Libs/JDK/jdk1.7.0/"
-JAVA_BIN="/media/Data2/Dev/Libs/java/bin"
-#JAVA_BIN="/media/Data2/Dev/Libs/JDK/jdk1.7.0/bin"
-GRAILS_HOME="/media/Data2/Dev/Libs/grails"
-GRAILS_BIN="/media/Data2/Dev/Libs/grails/bin"
-M2_HOME="/media/Data2/Dev/Libs/maven"
-M2="/media/Data2/Dev/Libs/maven/bin"
-EASYANT_HOME=/media/Data2/Dev/Libs/easy-ant/
-PATH="/media/Data2/Dev/Libs/ant/bin:/media/Data2/Dev/Libs/groovy/bin:/media/Data2/Dev/Libs/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/media/Data2/Dev/Libs/grails/bin:/media/Data2/Dev/Libs/maven/bin:/media/Data2/Dev/Libs/easy-ant/"
-
------------------------------
-
-gksudo gedit /etc/fstab
+#### fstab
 sudo kate /etc/fstab
-
 pour connaitre l'uuid:
-ls -l /dev/disk/by-uuid/
-
+	ls -l /dev/disk/by-uuid/
 pour changer l'uuid:
-sudo tune2fs -U "a7f4b594-2257-4a72-86cb-1b4cf4e338ba" /dev/sda5     ou sdb5
+	sudo tune2fs -U "a7f4b594-2257-4a72-86cb-1b4cf4e338ba" /dev/sda5     ou sdb5
 le mieux est, apres une nouvelle install, d'aller changer l'uuid du disque ayant été formaté dans le fichier fstab de l'ancienne install
 
+	# /etc/fstab: static file system information.
+	#
+	# Use 'blkid' to print the universally unique identifier for a
+	# device; this may be used with UUID= as a more robust way to name devices
+	# that works even if disks are added and removed. See fstab(5).
+	#
+	# <file system> <mount point>   <type>  <options>       <dump>  <pass>
+	# / was on /dev/sda7 during installation
+	UUID=29bb61ce-cb57-4245-8b42-fbd16e259859 /               ext4    errors=remount-ro 0       1
+	# /home was on /dev/sda6 during installation
+	UUID=e239feee-61b9-4763-98ad-84709da676a0 /home           ext4    defaults        0       2
+	# swap was on /dev/sda5 during installation
+	UUID=0ee86600-901a-4cdd-8460-ad03866c3ef0 none            swap    sw              0       0
+	# swap was on /dev/sdb6 during installation
+	UUID=bc75e292-49ac-408e-af15-253d8ae890d7 none            swap    sw              0       0
+	# /media/Data was on /dev/sda1 during installation
+	UUID=085680D55680C4C2 /media/Data     ntfs    auto,users,uid=1000,exec,gid=1000,permissions 0 2
+	# /media/Data2 was on /dev/sdc1 during installation
+	UUID=DE12B7D312B7AF41 /media/Data2    ntfs    auto,users,uid=1000,exec,gid=1000,permissions 0 2
+	# /media/Data3 was on /dev/sdb2 during installation
+	UUID=142610FF36BBCF70 /media/Data3    ntfs    auto,users,uid=1000,exec,gid=1000,permissions 0 2
+	# /media/Linux2 was on /dev/sdb5 during installation
+	UUID=a7537310-5b6e-4bb3-bfa3-23b2d0f3f24c /media/Linux2    ext4    errors=remount-ro 0       2
 
-# /etc/fstab: static file system information.
-#
-# Use 'blkid' to print the universally unique identifier for a
-# device; this may be used with UUID= as a more robust way to name devices
-# that works even if disks are added and removed. See fstab(5).
-#
-# <file system> <mount point>   <type>  <options>       <dump>  <pass>
-# / was on /dev/sda7 during installation
-UUID=29bb61ce-cb57-4245-8b42-fbd16e259859 /               ext4    errors=remount-ro 0       1
-# /home was on /dev/sda6 during installation
-UUID=e239feee-61b9-4763-98ad-84709da676a0 /home           ext4    defaults        0       2
-# swap was on /dev/sda5 during installation
-UUID=0ee86600-901a-4cdd-8460-ad03866c3ef0 none            swap    sw              0       0
-# swap was on /dev/sdb6 during installation
-UUID=bc75e292-49ac-408e-af15-253d8ae890d7 none            swap    sw              0       0
-# /media/Data was on /dev/sda1 during installation
-UUID=085680D55680C4C2 /media/Data     ntfs    auto,users,uid=1000,exec,gid=1000,permissions 0 2
-# /media/Data2 was on /dev/sdc1 during installation
-UUID=DE12B7D312B7AF41 /media/Data2    ntfs    auto,users,uid=1000,exec,gid=1000,permissions 0 2
-# /media/Data3 was on /dev/sdb2 during installation
-UUID=142610FF36BBCF70 /media/Data3    ntfs    auto,users,uid=1000,exec,gid=1000,permissions 0 2
-# /media/Linux2 was on /dev/sdb5 during installation
-UUID=a7537310-5b6e-4bb3-bfa3-23b2d0f3f24c /media/Linux2    ext4    errors=remount-ro 0       2
-
-
------------------------------------------------------
-
+#### xbindkeysrc
 A aprtir de Ubuntu 8.10 (Intrepid Ibex) btnx ne fonctionne plus...
 Donc il faut installer 
 sudo apt-get install xbindkeys xbindkeys-config xvkbd
 
-sudo gedit /home/francois/.xbindkeysrc
 sudo kate /home/francois/.xbindkeysrc
 
-#CTRL+W
-"/usr/bin/xvkbd -xsendevent -text "\[Control_L]\[w]""
-   b:10
-
-#ALT+F4 requires -xtest instead of -xsendevent (maybe because intercepted by kenel ???)
-#ALT+F4
-"/usr/bin/xvkbd -xtest -text "\[Alt]\[F4]""
-  m:0x0 + b:14
+	#CTRL+W
+	"/usr/bin/xvkbd -xsendevent -text "\[Control_L]\[w]""
+	   b:10
+	#ALT+F4 requires -xtest instead of -xsendevent (maybe because intercepted by kenel ???)
+	#ALT+F4
+	"/usr/bin/xvkbd -xtest -text "\[Alt]\[F4]""
+	  m:0x0 + b:14
 
 Lancer XBindKeys automatiquement: sous Gnome, ajoutez xbindkeys dans Système/Préférences/Sessions
 
----------------------------------------------------------
 
-***** KDE Desktop *****
+#### KDE Desktop
 
 kate /home/francois/.config/user-dirs.dirs ou System settings -> account details -> paths	
 
@@ -152,7 +139,7 @@ XDG_PICTURES_DIR="/media/Data2/Photos-Video"
 XDG_VIDEOS_DIR="/media/Data2/Films/"
 
 
-***** SSH on the Client *******
+#### SSH on the Client
 
 générer ses clefs, privées & publiques:
 ssh-keygen -t rsa  
@@ -168,7 +155,7 @@ Host *
     ControlMaster auto 
     ControlPath /tmp/%r@%h:%p
 
-***** SSH on the Server *******
+#### SSH on the Server
 
 sudo apt-get install openssh-server
 sudo kate /etc/ssh/sshd_config  => desactiver l'auth par password en mettant:  PasswordAuthentication no   (OBLIGATOIRE car c'est YES par defaut !!!)
@@ -179,36 +166,36 @@ Pour ajouter la clef publique de qq1 (DELL-E6500 par exemple) comme 'autorisée'
 cat id_rsa-DELL-E6500.pub >> ~/.ssh/authorized_keys
 
 
-************************ Unison *****************************
+#### Unison
 Pour avoir la completion auto des profiles Unison:    kate /etc/bash_completion.d/unison
 
 see
 * https://bugs.launchpad.net/ubuntu/+source/unison/+bug/1243031
 * http://info.comodo.priv.at/oldblog/articles/unison_completion/
 
-# cat /etc/bash_completion.d/unison
-# unison bash completion
-# Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>
-# License: GNU GPL v2
+cat /etc/bash_completion.d/unison
+`# unison bash completion`
+`# Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>`
+`# License: GNU GPL v2`
 
-have unison &&
-_unison()
-{
-        local cur profiles
+`have unison &&`
+`_unison()`
+`{`
+        `local cur profiles`
     
-        [ -r $HOME/.unison ] || return 0
+        `[ -r $HOME/.unison ] || return 0`
 
-        COMPREPLY=()
-        cur=${COMP_WORDS[COMP_CWORD]}
-        profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)
+        `COMPREPLY=()`
+        `cur=${COMP_WORDS[COMP_CWORD]}`
+        `profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)`
 
-        if [ $COMP_CWORD -eq 1 ]; then
-                COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )
-        fi
+        `if [ $COMP_CWORD -eq 1 ]; then`
+                `COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )`
+        `fi`
 
-        return 0
-}
-[ "$have" ] && complete -F _unison unison
+        `return 0`
+`}`
+`[ "$have" ] && complete -F _unison unison`
 
 
 unison ssh://192.168.0.3//media/Data/App /media/Data/App -force /media/Data/App 
