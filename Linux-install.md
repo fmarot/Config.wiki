@@ -121,7 +121,7 @@ Lancer XBindKeys automatiquement: sous Gnome, ajoutez xbindkeys dans Système/Pr
 #### KDE Desktop
 
 kate /home/francois/.config/user-dirs.dirs ou System settings -> account details -> paths	
-
+`
 # This file is written by xdg-user-dirs-update
 # If you want to change or add directories, just edit the line you're
 # interested in. All local changes will be retained on the next run
@@ -137,7 +137,7 @@ XDG_DOCUMENTS_DIR="$HOME/Documents"
 XDG_MUSIC_DIR="/media/Data2/MP3"
 XDG_PICTURES_DIR="/media/Data2/Photos-Video"
 XDG_VIDEOS_DIR="/media/Data2/Films/"
-
+`
 
 #### SSH on the Client
 
@@ -164,7 +164,6 @@ sudo service ssh restart
 
 Pour ajouter la clef publique de qq1 (DELL-E6500 par exemple) comme 'autorisée':
 cat id_rsa-DELL-E6500.pub >> ~/.ssh/authorized_keys
-
 
 #### Unison
 Pour avoir la completion auto des profiles Unison:    kate /etc/bash_completion.d/unison
