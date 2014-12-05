@@ -10,61 +10,45 @@ and make sure the following line is ordered as:
 To re-enable the right control in KUbuntu 14.04:
 http://askubuntu.com/a/468651/168924
 
-------------------------------------
 sudo kate /etc/hosts
-
-##### penser à commenter la ligne de l'ordi courant car définit en 127.0.0.1
-> 192.168.0.1	fra
-
-> 192.168.0.2	violaine
-
-> 192.168.0.4	fra-laptop
-
-> 192.168.0.101	printer
-
+penser à commenter la ligne de l'ordi courant car définit en 127.0.0.1
+	192.168.0.1	fra
+	192.168.0.2	violaine
+	192.168.0.4	fra-laptop
+	192.168.0.101	printer
 
  Pour éviter que la session soit vérouillée apres sleep / hibernate:
  sudo kate /etc/default/acpi-support   => voir LOCK_SCREEN
 
-
  Pour mettre firefox par defaut dans KDE:
  System settings -> Default App --> Web browser:    firefox -new-tab
 
-
 Pour remettre GRUB apres install d'un second Linux:
- sudo update-grub2
- puis sudo grub-install /dev/sda
- ou sudo grub-install /dev/sdb
+sudo update-grub2
+puis sudo grub-install /dev/sda
+ou sudo grub-install /dev/sdb
+
+KDE - numlock on startup: K-Menu->System Setting->Keyboard -> "NumLock on KDE Startup"
 
 
----------------------------
-
-KDE - numlock on startup
-    K-Menu->System Setting->Keyboard -> "NumLock on KDE Startup"
-
-
------------------------------------------------
-sudo gedit /etc/bash.bashrc
 kdesudo kate /etc/bash.bashrc
 
-
-
-export ANT_HOME="/media/Data2/Dev/Libs/ant"
-export ANT_BIN="/media/Data2/Dev/Libs/ant/bin"
-export GROOVY_HOME="/media/Data2/Dev/Libs/groovy"
-export GROOVY_BIN="/media/Data2/Dev/Libs/groovy/bin"
-#export JAVA_HOME="/usr/lib/jvm/java-7-openjdk-amd64"
-#export JAVA_BIN="/usr/lib/jvm/java-7-openjdk-amd64/bin"
-export JAVA_HOME="/media/Data2/Dev/Libs/java"
-export JAVA_BIN="/media/Data2/Dev/Libs/java/bin"
-export GRAILS_HOME="/media/Data2/Dev/Libs/grails"
-export GRAILS_BIN="/media/Data2/Dev/Libs/grails/bin"
-export M2_HOME="/media/Data2/Dev/Libs/maven"
-export M2="/media/Data2/Dev/Libs/maven/bin"
-export ANDROID_SDK_TOOLS="/media/Data2/Dev/Libs/android-sdk-linux_86/tools"
-export APPENGINE_HOME="/media/Data2/Dev/Libs/appengine-java-sdk-1.3.5"
-export EASYANT_HOME="/media/Data2/Dev/Libs/easy-ant/"
-export PATH="$ANT_BIN:$GROOVY_BIN:$JAVA_BIN:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:$GRAILS_BIN:$M2:$ANDROID_SDK_TOOLS:$APPENGINE_HOME:$EASYANT_HOME"
+	export ANT_HOME="/media/Data2/Dev/Libs/ant"
+	export ANT_BIN="/media/Data2/Dev/Libs/ant/bin"
+	export GROOVY_HOME="/media/Data2/Dev/Libs/groovy"
+	export GROOVY_BIN="/media/Data2/Dev/Libs/groovy/bin"
+	#export JAVA_HOME="/usr/lib/jvm/java-7-openjdk-amd64"
+	#export JAVA_BIN="/usr/lib/jvm/java-7-openjdk-amd64/bin"
+	export JAVA_HOME="/media/Data2/Dev/Libs/java"
+	export JAVA_BIN="/media/Data2/Dev/Libs/java/bin"
+	export GRAILS_HOME="/media/Data2/Dev/Libs/grails"
+	export GRAILS_BIN="/media/Data2/Dev/Libs/grails/bin"
+	export M2_HOME="/media/Data2/Dev/Libs/maven"
+	export M2="/media/Data2/Dev/Libs/maven/bin"
+	export ANDROID_SDK_TOOLS="/media/Data2/Dev/Libs/android-sdk-linux_86/tools"
+	export APPENGINE_HOME="/media/Data2/Dev/Libs/appengine-java-sdk-1.3.5"
+	export EASYANT_HOME="/media/Data2/Dev/Libs/easy-ant/"
+	export PATH="$ANT_BIN:$GROOVY_BIN:$JAVA_BIN:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:$GRAILS_BIN:$M2:$ANDROID_SDK_TOOLS:$APPENGINE_HOME:$EASYANT_HOME"
 
 ---------------------------------------------------------
 Pour que Groovy soit pris en compte quand on lance groovy depuis un script sh (par exemple monitorMtab.sh):
