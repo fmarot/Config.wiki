@@ -17,11 +17,11 @@ penser à commenter la ligne de l'ordi courant car définit en 127.0.0.1
 	192.168.0.4	fra-laptop
 	192.168.0.101	printer
 
- Pour éviter que la session soit vérouillée apres sleep / hibernate:
- sudo kate /etc/default/acpi-support   => voir LOCK_SCREEN
+Pour éviter que la session soit vérouillée apres sleep / hibernate:
+sudo kate /etc/default/acpi-support   => voir LOCK_SCREEN
 
- Pour mettre firefox par defaut dans KDE:
- System settings -> Default App --> Web browser:    firefox -new-tab
+Pour mettre firefox par defaut dans KDE:
+System settings -> Default App --> Web browser:    firefox -new-tab
 
 Pour remettre GRUB apres install d'un second Linux:
 sudo update-grub2
@@ -174,29 +174,29 @@ see
 * http://info.comodo.priv.at/oldblog/articles/unison_completion/
 
 cat /etc/bash_completion.d/unison
-`# unison bash completion`
-`# Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>`
-`# License: GNU GPL v2`
+`
+# unison bash completion
+# Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>
+# License: GNU GPL v2
+have unison &&
+_unison()
+{
+       local cur profiles
+   
+        [ -r $HOME/.unison ] || return 0
 
-`have unison &&`
-`_unison()`
-`{`
-        `local cur profiles`
-    
-        `[ -r $HOME/.unison ] || return 0`
+        COMPREPLY=()
+        cur=${COMP_WORDS[COMP_CWORD]}
+        profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)
 
-        `COMPREPLY=()`
-        `cur=${COMP_WORDS[COMP_CWORD]}`
-        `profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)`
+        if [ $COMP_CWORD -eq 1 ]; then
+                `COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )
+        fi
 
-        `if [ $COMP_CWORD -eq 1 ]; then`
-                `COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )`
-        `fi`
-
-        `return 0`
-`}`
-`[ "$have" ] && complete -F _unison unison`
-
+        return 0
+}
+[ "$have" ] && complete -F _unison unison
+`
 
 unison ssh://192.168.0.3//media/Data/App /media/Data/App -force /media/Data/App 
 unison -force /media/Data/Backups /media/Data/Backups ssh://192.168.0.3//media/Data/Backups     -perms 0
