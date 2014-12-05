@@ -13,33 +13,27 @@ http://askubuntu.com/a/468651/168924
 ------------------------------------
 sudo kate /etc/hosts
 
-#penser à commenter la ligne de l'ordi courant car définit en 127.0.0.1
-192.168.0.1	fra
-192.168.0.2	violaine
-192.168.0.4	fra-laptop
-192.168.0.101	printer
+##### penser à commenter la ligne de l'ordi courant car définit en 127.0.0.1
+ 192.168.0.1	fra
+ 192.168.0.2	violaine
+ 192.168.0.4	fra-laptop
+ 192.168.0.101	printer
 
 
-----------------------------------
-Pour éviter que la session soit vérouillée apres sleep / hibernate:
+ Pour éviter que la session soit vérouillée apres sleep / hibernate:
+ sudo kate /etc/default/acpi-support   => voir LOCK_SCREEN
 
-sudo kate /etc/default/acpi-support   => voir LOCK_SCREEN
 
----------------------------
-dictionnaire Francais par defaut dans Firefox:
+ Pour mettre firefox par defaut dans KDE:
+ System settings -> Default App --> Web browser:    firefox -new-tab
 
-copier les fichier .aff & .dic dans ce répertoire systeme:
-/usr/share/hunspell/
 
-Pour mettre firefox par defaut dans KDE:
-System settings -> Default App --> Web browser:    firefox -new-tab
-
----------------------------------------------------
 Pour remettre GRUB apres install d'un second Linux:
+ sudo update-grub2
+ puis sudo grub-install /dev/sda
+ ou sudo grub-install /dev/sdb
 
-sudo update-grub2
-puis sudo grub-install /dev/sda
-   ou sudo grub-install /dev/sdb
+
 ---------------------------
 
 KDE - numlock on startup
