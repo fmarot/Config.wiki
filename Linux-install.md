@@ -1,3 +1,5 @@
+__TOC__
+
 ### Gwenview is run instead of Dolphin to open a directory
 In KUbuntu 14.04, Firefox (and others) open Gwenview instead of Dolphin to open a directory.
 Solution is:
