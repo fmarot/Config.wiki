@@ -173,54 +173,53 @@ see
 * http://info.comodo.priv.at/oldblog/articles/unison_completion/
 
 cat /etc/bash_completion.d/unison
-`
-# unison bash completion
-# Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>
-# License: GNU GPL v2
-have unison &&
-_unison()
-{
-       local cur profiles
-   
-        [ -r $HOME/.unison ] || return 0
 
-        COMPREPLY=()
-        cur=${COMP_WORDS[COMP_CWORD]}
-        profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)
-
-        if [ $COMP_CWORD -eq 1 ]; then
-                `COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )
-        fi
-
-        return 0
-}
-[ "$have" ] && complete -F _unison unison
-`
+	# unison bash completion
+	# Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>
+	# License: GNU GPL v2
+	have unison &&
+	_unison()
+	{
+	       local cur profiles
+	   
+	        [ -r $HOME/.unison ] || return 0
+	
+	        COMPREPLY=()
+	        cur=${COMP_WORDS[COMP_CWORD]}
+	        profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)
+	
+	        if [ $COMP_CWORD -eq 1 ]; then
+	                `COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )
+	        fi
+	
+	return 0
+	}
+	[ "$have" ] && complete -F _unison unison
 
 unison ssh://192.168.0.3//media/Data/App /media/Data/App -force /media/Data/App 
 unison -force /media/Data/Backups /media/Data/Backups ssh://192.168.0.3//media/Data/Backups     -perms 0
 
 
-****************** Imprimante, scripts de scan ***********************
+#### Imprimante, scripts de scan
 
 http://hplipopensource.com => en fait il suffit d'installer le package hplip-gui car hplip est de base dans Ubuntu
-lancer hp-setup
+* lancer hp-setup
 
-hp-scan -p officejet_6500_e709n
-hp-scan -ldebug
-hp-scan -p officejet_6500_e709n --adf --size=a4 --res=300 --mode=gray --output=/media/Data/Dropbox/Scans/scan.pdf
+* hp-scan -p officejet_6500_e709n
+* hp-scan -ldebug
+* hp-scan -p officejet_6500_e709n --adf --size=a4 --res=300 --mode=gray --output=/media/Data/Dropbox/Scans/scan.pdf
  
 Attention, pour imprimer sans marges avec HP 6500 et Linux, format A4 borderless:
 Only drawback is that the driver for the \"A4 Borderless\" page size does not detect when you print duplex (it is not possible to print duplex and borderless) so you loose the last lines on the page.
-------------------------------------------------
 
+#### CPU
 Verifier que le CPU change bien de vitesse en fonction de la charge:
 watch grep \"cpu MHz\" /proc/cpuinfo
----------------------------------------------------
 
+#### Warning !
 Si erreur de X au chargement de KDE, effacer le .dmrc dans le repertoire /home/$user créé par une autre version de Ubuntu (sans doutes bootée récemment)
 
------------- How to merge 2 pdf with odd and even pages ---------------
+#### How to merge 2 pdf with odd and even pages
 …with no scripting required.  You’ll need the pdftk package though.  Say you’ve got a PDF file that has a two-sided layout and you want to trim the pages.  You could do this with pdfnup — however, your file may cut off from the even pages what it adds to the odd ones.  What now?  The solution is simple:
 
 1. Use pdftk to split the file in even and odd pages seperately:
@@ -240,7 +239,7 @@ pdftk out.even.pdf burst output %04d_B_tomerge.pdf
 pdftk *_tomerge.pdf cat output out.pdf
 
 The important point here lies in step 3 when appending A or B to the odd and even page file names, because this allows glob sorting the pages like 0001_A.pdf 0001_B.pdf 0002_A.pdf 0002_B.pdf and so on.  I can’t believe I started to write a script before I realized how to solve this the simple way… 
-------------------------------
-How to reverse a PDF:
-# Assume in.pdf has 20 pages
+
+#### How to reverse a PDF:
+Assume in.pdf has 20 pages
 pdftk in.pdf cat 20-1 output out.pdf
