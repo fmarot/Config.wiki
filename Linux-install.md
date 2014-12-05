@@ -7,7 +7,6 @@ and make sure the following line is ordered as:
 
 
 ### Misc
-```
 To re-enable the right control in KUbuntu 14.04:
 http://askubuntu.com/a/468651/168924
 
@@ -278,4 +277,3 @@ The important point here lies in step 3 when appending A or B to the odd and eve
 How to reverse a PDF:
 # Assume in.pdf has 20 pages
 pdftk in.pdf cat 20-1 output out.pdf
-```
