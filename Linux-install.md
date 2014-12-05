@@ -53,6 +53,7 @@ kdesudo kate /etc/bash.bashrc
 #### etc/environment
 Pour que Groovy soit pris en compte quand on lance groovy depuis un script sh (par exemple monitorMtab.sh):
 kdesudo kate /etc/environment
+
 	ANT_HOME="/media/Data2/Dev/Libs/ant"
 	ANT_BIN="/media/Data2/Dev/Libs/ant/bin"
 	GROOVY_HOME="/media/Data2/Dev/Libs/groovy"
