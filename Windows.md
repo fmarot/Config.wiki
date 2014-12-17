@@ -19,5 +19,11 @@ but you need to check it first.)
 
 Type Exit to leave Diskpart. Type Exit to close the command prompt.
 
+# Softs
+install all utilities at once using [Boxstarter](http://boxstarter.org)
+
+http://boxstarter.org/package/nr/url?https://gist.githubusercontent.com/fmarot/42812167d6eaeb5c3f33/raw/5d1669085a7601285225b16bc440379566e68791/gistfile1.txt
+
+
 # Utilities
 Link shell extension ==> enable to create symlinks directly from explorer
