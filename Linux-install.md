@@ -7,6 +7,33 @@ Solution is:
 and make sure the following line is ordered as:
 `inode/directory=kde4-dolphin.desktop;kde4-gwenview.desktop;kde4-k4dirstat.desktop;`
 
+### Switch left / right channels thanks to Pulse audio
+Problem is my speackers are wrongly connected. And wrong left/rith audio is disturbing in games (like Metro Last Light for exemple).
+Solution is to configure pulse (and alsa to use pulse as alsa is used by the Metro game):
+#### Configure pulse audio
+sudo vi /etc/pulse/default.pa
+
+load-module module-remap-sink sink_name=reverse-stereo master=1 channels=2 master_channel_map=front-right,front-left channel_map=front-left,front-right
+
+#### Configure alsa to go through pulse
+vi ~/.asound.conf
+	pcm.pulse {
+		type pulse
+	}
+
+	ctl.pulse {
+		type pulse
+	}
+
+	pcm.!default {
+		type pulse
+	}
+	ctl.!default {
+		type pulse
+	}
+#### Configure kde
+In settings -> Mutlimedia -> Audio & video select the "Remapped..." device as the prefered one fr everything
+
 
 ### Misc
 To re-enable the right control in KUbuntu 14.04:
