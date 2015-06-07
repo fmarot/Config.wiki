@@ -1,4 +1,6 @@
-* [Skype](http://www.skype.com) ou alors sudo apt-get install skype while activating "Canonical partner" as sofware source.
+* [Skype](http://www.skype.com) ou alors:
+** activating "Canonical partner" as sofware source: sudo add-apt-repository "deb http://archive.canonical.com/ $(lsb_release -sc) partner"
+** sudo apt-get install skype 
 * [Steam](http://store.steampowered.com/)
 * Firefox & nvidia drivers from distro
 * Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/). Then import in "Preferences" --> "Extensions". In order to have USB you may have to put yourself in the 'vboxusers' group
