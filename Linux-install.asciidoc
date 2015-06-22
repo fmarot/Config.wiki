@@ -254,6 +254,8 @@ http://hplipopensource.com => en fait il suffit d'installer le package hplip-gui
 * hp-scan -p officejet_6500_e709n
 * hp-scan -ldebug
 * hp-scan -p officejet_6500_e709n --adf --size=a4 --res=300 --mode=gray --output=/media/Data/Dropbox/Scans/scan.pdf
+* hp-scan -g --dest=~/Download/ -i --mode=color --resolution=300 --adf --size=a4 --pdf=okular
+
  
 Attention, pour imprimer sans marges avec HP 6500 et Linux, format A4 borderless:
 Only drawback is that the driver for the \"A4 Borderless\" page size does not detect when you print duplex (it is not possible to print duplex and borderless) so you loose the last lines on the page.
