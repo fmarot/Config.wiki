@@ -206,38 +206,36 @@ Pour ajouter la clef publique de qq1 (DELL-E6500 par exemple) comme 'autorisée'
 cat id_rsa-DELL-E6500.pub >> ~/.ssh/authorized_keys
 
 #### Unison
-Pour avoir la completion auto des profiles Unison:    kate /etc/bash_completion.d/unison
+Pour avoir la completion auto des profiles Unison:
+
+sudo mv /etc/bash_completion.d/unison  /etc/bash_completion.d/unison-BAK
+kdesudo kate /etc/bash_completion.d/unison
 
 see
 * https://bugs.launchpad.net/ubuntu/+source/unison/+bug/1243031
 * http://info.comodo.priv.at/oldblog/articles/unison_completion/
 
-cat /etc/bash_completion.d/unison
-
-	# unison bash completion
-	# Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>
-	# License: GNU GPL v2
-	have unison &&
-	_unison()
-	{
-	       local cur profiles
-	   
-	        [ -r $HOME/.unison ] || return 0
-	
-	        COMPREPLY=()
-	        cur=${COMP_WORDS[COMP_CWORD]}
-	        profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)
-	
-	        if [ $COMP_CWORD -eq 1 ]; then
-	                `COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )
-	        fi
-	
-	return 0
-	}
-	[ "$have" ] && complete -F _unison unison
-
-unison ssh://192.168.0.3//media/Data/App /media/Data/App -force /media/Data/App 
-unison -force /media/Data/Backups /media/Data/Backups ssh://192.168.0.3//media/Data/Backups     -perms 0
+ # unison bash completion
+ # Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>
+ # License: GNU GPL v2
+ have unison &&
+ _unison()
+ {
+        local cur profiles
+         
+         [ -r $HOME/.unison ] || return 0
+ 
+         COMPREPLY=()
+         cur=${COMP_WORDS[COMP_CWORD]}
+         profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)
+ 
+         if [ $COMP_CWORD -eq 1 ]; then
+                 COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )
+         fi
+ 
+ return 0
+ }
+ [ "$have" ] && complete -F _unison unison
 
 
 #### Imprimante, scripts de scan
