@@ -190,10 +190,13 @@ less /var/log/auth.log
 
 Pour réutiliser une connection ssh existante (et donc accélérer les connections distantes):
 sudo kate /etc/ssh/ssh_config
-
+/etc/ssh/ssh_config
+[source,bash]
+----
 Host *
     ControlMaster auto 
     ControlPath /tmp/%r@%h:%p
+----
 
 ==== SSH on the Server
 
@@ -208,8 +211,9 @@ cat id_rsa-DELL-E6500.pub >> ~/.ssh/authorized_keys
 ==== Unison
 Pour avoir la completion auto des profiles Unison:
 
-sudo mv /etc/bash_completion.d/unison  /etc/bash_completion.d/unison-BAK
-kdesudo kate /etc/bash_completion.d/unison
+`sudo mv /etc/bash_completion.d/unison  /etc/bash_completion.d/unison-BAK`
+
+`kdesudo kate /etc/bash_completion.d/unison`
 
 see
 * https://bugs.launchpad.net/ubuntu/+source/unison/+bug/1243031
