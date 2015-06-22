@@ -1,16 +1,16 @@
 __TOC__
 
-### Gwenview is run instead of Dolphin to open a directory
+=== Gwenview is run instead of Dolphin to open a directory
 In KUbuntu 14.04, Firefox (and others) open Gwenview instead of Dolphin to open a directory.
 Solution is:
 `sudo vi /usr/share/applications/mimeinfo.cache`
 and make sure the following line is ordered as:
 `inode/directory=kde4-dolphin.desktop;kde4-gwenview.desktop;kde4-k4dirstat.desktop;`
 
-### Switch left / right channels thanks to Pulse audio
+=== Switch left / right channels thanks to Pulse audio
 Problem is my speackers are wrongly connected. And wrong left/rith audio is disturbing in games (like Metro Last Light for exemple).
 Solution is to configure pulse (and alsa to use pulse as alsa is used by the Metro game):
-#### Configure pulse audio
+==== Configure pulse audio
 sudo vi /etc/pulse/default.pa
 
 load-module module-remap-sink sink_name=reverse-stereo master=1 channels=2 master_channel_map=front-right,front-left channel_map=front-left,front-right
@@ -26,7 +26,7 @@ Test your stereo speakers:
 
 speaker-test -c2 -l1 -twav
 
-#### Configure alsa to go through pulse
+==== Configure alsa to go through pulse
 vi ~/.asound.conf
 	pcm.pulse {
 		type pulse
@@ -42,11 +42,11 @@ vi ~/.asound.conf
 	ctl.!default {
 		type pulse
 	}
-#### Configure kde
+==== Configure kde
 In settings -> Mutlimedia -> Audio & video select the "Remapped..." device as the prefered one fr everything
 
 
-### Misc
+=== Misc
 To re-enable the right control in KUbuntu 14.04:
 http://askubuntu.com/a/468651/168924
 
@@ -70,7 +70,7 @@ ou sudo grub-install /dev/sdb
 
 KDE - numlock on startup: K-Menu->System Setting->Keyboard -> "NumLock on KDE Startup"
 
-#### bashrc
+==== bashrc
 kdesudo kate /etc/bash.bashrc
 
 	export ANT_HOME="/media/Data2/Dev/Libs/ant"
@@ -90,7 +90,7 @@ kdesudo kate /etc/bash.bashrc
 	export EASYANT_HOME="/media/Data2/Dev/Libs/easy-ant/"
 	export PATH="$ANT_BIN:$GROOVY_BIN:$JAVA_BIN:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:$GRAILS_BIN:$M2:$ANDROID_SDK_TOOLS:$APPENGINE_HOME:$EASYANT_HOME"
 
-#### etc/environment
+==== etc/environment
 Pour que Groovy soit pris en compte quand on lance groovy depuis un script sh (par exemple monitorMtab.sh):
 kdesudo kate /etc/environment
 
@@ -109,7 +109,7 @@ kdesudo kate /etc/environment
 	EASYANT_HOME=/media/Data2/Dev/Libs/easy-ant/
 	PATH="/media/Data2/Dev/Libs/ant/bin:/media/Data2/Dev/Libs/groovy/bin:/media/Data2/Dev/Libs/java/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/media/Data2/Dev/Libs/grails/bin:/media/Data2/Dev/Libs/maven/bin:/media/Data2/Dev/Libs/easy-ant/"
 
-#### fstab
+==== fstab
 sudo kate /etc/fstab
 pour connaitre l'uuid:
 	ls -l /dev/disk/by-uuid/
@@ -141,7 +141,7 @@ le mieux est, apres une nouvelle install, d'aller changer l'uuid du disque ayant
 	# /media/Linux2 was on /dev/sdb5 during installation
 	UUID=a7537310-5b6e-4bb3-bfa3-23b2d0f3f24c /media/Linux2    ext4    errors=remount-ro 0       2
 
-#### xbindkeysrc
+==== xbindkeysrc
 A aprtir de Ubuntu 8.10 (Intrepid Ibex) btnx ne fonctionne plus...
 Donc il faut installer 
 sudo apt-get install xbindkeys xbindkeys-config xvkbd
@@ -159,7 +159,7 @@ sudo kate /home/francois/.xbindkeysrc
 Lancer XBindKeys automatiquement: sous Gnome, ajoutez xbindkeys dans Système/Préférences/Sessions
 
 
-#### KDE Desktop
+==== KDE Desktop
 
 kate /home/francois/.config/user-dirs.dirs ou System settings -> account details -> paths	
 
@@ -179,7 +179,7 @@ kate /home/francois/.config/user-dirs.dirs ou System settings -> account details
 	XDG_PICTURES_DIR="/media/Data2/Photos-Video"
 	XDG_VIDEOS_DIR="/media/Data2/Films/"
 
-#### SSH on the Client
+==== SSH on the Client
 
 générer ses clefs, privées & publiques:
 ssh-keygen -t rsa  
@@ -195,7 +195,7 @@ Host *
     ControlMaster auto 
     ControlPath /tmp/%r@%h:%p
 
-#### SSH on the Server
+==== SSH on the Server
 
 sudo apt-get install openssh-server
 sudo kate /etc/ssh/sshd_config  => desactiver l'auth par password en mettant:  PasswordAuthentication no   (OBLIGATOIRE car c'est YES par defaut !!!)
@@ -205,7 +205,7 @@ sudo service ssh restart
 Pour ajouter la clef publique de qq1 (DELL-E6500 par exemple) comme 'autorisée':
 cat id_rsa-DELL-E6500.pub >> ~/.ssh/authorized_keys
 
-#### Unison
+==== Unison
 Pour avoir la completion auto des profiles Unison:
 
 sudo mv /etc/bash_completion.d/unison  /etc/bash_completion.d/unison-BAK
@@ -238,7 +238,7 @@ see
  [ "$have" ] && complete -F _unison unison
 
 
-#### Imprimante, scripts de scan
+==== Imprimante, scripts de scan
 
 http://hplipopensource.com => en fait il suffit d'installer le package hplip-gui car hplip est de base dans Ubuntu
 * lancer hp-setup
@@ -250,14 +250,14 @@ http://hplipopensource.com => en fait il suffit d'installer le package hplip-gui
 Attention, pour imprimer sans marges avec HP 6500 et Linux, format A4 borderless:
 Only drawback is that the driver for the \"A4 Borderless\" page size does not detect when you print duplex (it is not possible to print duplex and borderless) so you loose the last lines on the page.
 
-#### CPU
+==== CPU
 Verifier que le CPU change bien de vitesse en fonction de la charge:
 watch grep \"cpu MHz\" /proc/cpuinfo
 
-#### Warning !
+==== Warning !
 Si erreur de X au chargement de KDE, effacer le .dmrc dans le repertoire /home/$user créé par une autre version de Ubuntu (sans doutes bootée récemment)
 
-#### How to merge 2 pdf with odd and even pages
+==== How to merge 2 pdf with odd and even pages
 …with no scripting required.  You’ll need the pdftk package though.  Say you’ve got a PDF file that has a two-sided layout and you want to trim the pages.  You could do this with pdfnup — however, your file may cut off from the even pages what it adds to the odd ones.  What now?  The solution is simple:
 
 1. Use pdftk to split the file in even and odd pages seperately:
@@ -278,6 +278,6 @@ pdftk *_tomerge.pdf cat output out.pdf
 
 The important point here lies in step 3 when appending A or B to the odd and even page file names, because this allows glob sorting the pages like 0001_A.pdf 0001_B.pdf 0002_A.pdf 0002_B.pdf and so on.  I can’t believe I started to write a script before I realized how to solve this the simple way… 
 
-#### How to reverse a PDF:
+==== How to reverse a PDF:
 Assume in.pdf has 20 pages
 pdftk in.pdf cat 20-1 output out.pdf
