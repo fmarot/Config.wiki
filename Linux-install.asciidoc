@@ -216,8 +216,8 @@ Pour avoir la completion auto des profiles Unison:
 `kdesudo kate /etc/bash_completion.d/unison`
 
 see
-* https://bugs.launchpad.net/ubuntu/+source/unison/+bug/1243031
-* * http://info.comodo.priv.at/oldblog/articles/unison_completion/
+- https://bugs.launchpad.net/ubuntu/+source/unison/+bug/1243031
+- http://info.comodo.priv.at/oldblog/articles/unison_completion/
 
 [source,bash]
 ----
