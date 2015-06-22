@@ -215,28 +215,31 @@ see
 * https://bugs.launchpad.net/ubuntu/+source/unison/+bug/1243031
 * http://info.comodo.priv.at/oldblog/articles/unison_completion/
 
- # unison bash completion
- # Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>
- # License: GNU GPL v2
- have unison &&
- _unison()
- {
-        local cur profiles
-         
-         [ -r $HOME/.unison ] || return 0
- 
-         COMPREPLY=()
-         cur=${COMP_WORDS[COMP_CWORD]}
-         profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)
- 
-         if [ $COMP_CWORD -eq 1 ]; then
-                 COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )
-         fi
- 
- return 0
- }
- [ "$have" ] && complete -F _unison unison
+[source,bash]
+----
+# unison bash completion
+# Copyright 2007-2008 gregor herrmann <gregor+debian@comodo.priv.at>
+# License: GNU GPL v2
+have unison &&
+_unison()
+{
+       local cur profiles
+        
+        [ -r $HOME/.unison ] || return 0
 
+        COMPREPLY=()
+        cur=${COMP_WORDS[COMP_CWORD]}
+        profiles=$(cd $HOME/.unison/; ls *.prf | sed -e 's/\.prf//'g)
+
+        if [ $COMP_CWORD -eq 1 ]; then
+                COMPREPLY=( $(compgen -o filenames -W "$profiles" $cur) )
+        fi
+
+return 0
+}
+[ "$have" ] && complete -F _unison unison
+
+----
 
 ==== Imprimante, scripts de scan
 
