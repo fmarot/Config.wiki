@@ -210,13 +210,15 @@ cat id_rsa-DELL-E6500.pub >> ~/.ssh/authorized_keys
 
 ==== Unison
 Pour avoir la completion auto des profiles Unison:
+Inspired by:
+
+- https://bugs.launchpad.net/ubuntu/+source/unison/+bug/1243031
+- http://info.comodo.priv.at/oldblog/articles/unison_completion/
 
 `sudo mv /etc/bash_completion.d/unison  /etc/bash_completion.d/unison-BAK`
 
 `kdesudo kate /etc/bash_completion.d/unison`
-
-- https://bugs.launchpad.net/ubuntu/+source/unison/+bug/1243031
-- http://info.comodo.priv.at/oldblog/articles/unison_completion/
+then paste the content below and save
 
 [source,bash]
 ----
