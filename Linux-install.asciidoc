@@ -217,7 +217,7 @@ Pour avoir la completion auto des profiles Unison:
 
 see
 * https://bugs.launchpad.net/ubuntu/+source/unison/+bug/1243031
-* http://info.comodo.priv.at/oldblog/articles/unison_completion/
+* * http://info.comodo.priv.at/oldblog/articles/unison_completion/
 
 [source,bash]
 ----
