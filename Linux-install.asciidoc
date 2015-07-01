@@ -12,9 +12,9 @@ and make sure the following line is ordered as:
 === Switch left / right channels thanks to Pulse audio
 Problem is my speackers are wrongly connected. And wrong left/rith audio is disturbing in games (like Metro Last Light for exemple).
 Solution is to configure pulse (and alsa to use pulse as alsa is used by the Metro game):
-==== Configure pulse audio
+____
 sudo vi /etc/pulse/default.pa
-
+____
 [source,bash]
 ----
 load-module module-remap-sink sink_name=reverse-stereo master=1 channels=2 master_channel_map=front-right,front-left channel_map=front-left,front-right
