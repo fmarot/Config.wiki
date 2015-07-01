@@ -35,6 +35,8 @@ speaker-test -c2 -l1 -twav
 ____
 
 ==== Configure alsa to go through pulse
+[source,bash]
+----
 vi ~/.asound.conf
 	pcm.pulse {
 		type pulse
@@ -50,6 +52,8 @@ vi ~/.asound.conf
 	ctl.!default {
 		type pulse
 	}
+----
+
 ==== Configure kde
 In settings -> Mutlimedia -> Audio & video select the "Remapped..." device as the prefered one fr everything
 
