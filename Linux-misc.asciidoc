@@ -15,11 +15,14 @@ whoever advised me to create a "boot" partition is dumb. Bullshit ! Not needed s
 
 
 Reduce by 100Go an existing volume (including the existing filesystem on it ! It used to be 2 separated commands before):
+
  lvreduce --resizefs -L -100G /dev/mapper/kubuntu--vg-root
 
 lvm utilities
+
  sudo apt-get install system-config-lvm
  sudo apt-get install kvpm (KDE's one)
 
 Create the filesystem on an empty volume created graphically 
+
  mkfs -t ext4 /dev/vgpool/lvstuff
