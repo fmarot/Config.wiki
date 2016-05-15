@@ -1,4 +1,4 @@
-* Skype[http://www.skype.com] ou alors:
+* http://www.skype.com[Skype] ou alors:
 ** activating "Canonical partner" as sofware source: sudo add-apt-repository "deb http://archive.canonical.com/ $(lsb_release -sc) partner"
 ** sudo apt-get install skype 
 * [Steam](http://store.steampowered.com/)
