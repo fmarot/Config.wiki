@@ -61,4 +61,6 @@ Don’t forget to inform KDM that you are using GRUB2 (it’s needed!). Just sel
 * create symlink:  sudo ln -s /lib/init/upstart-job /etc/init.d/ushare
 * sudo vi /etc/ushare.conf
 * https://bugs.launchpad.net/ubuntu/+source/ushare/+bug/228929
- 
+
+## Libreoffice
+* installer +http://www.dicollecte.org/grammalecte/telecharger.php[dictionnaire et grammaire]+
