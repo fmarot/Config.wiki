@@ -1,32 +1,25 @@
 * http://www.skype.com[Skype] ou alors:
 ** activating "Canonical partner" as sofware source: sudo add-apt-repository "deb http://archive.canonical.com/ $(lsb_release -sc) partner"
 ** sudo apt-get install skype 
-* [Steam](http://store.steampowered.com/)
+* http://store.steampowered.com/[Steam]
 * Firefox & nvidia drivers from distro
 * Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/). Then import in "Preferences" --> "Extensions". In order to have USB you may have to put yourself in the 'vboxusers' group
-* [Dropbox](https://www.dropbox.com/install)
+* https://www.dropbox.com/install[Dropbox]
 
-sudo apt-get install xbindkeys xbindkeys-config xvkbd 
+sudo apt-get install xbindkeys xbindkeys-config xvkbd
 
-sudo apt-get install meld kompare vlc inotify-tools rdiff-backup 
+sudo apt-get install meld kompare vlc 
 
-sudo apt-get install gimp filezilla p7zip-full plasma-widget-milou 
+sudo apt-get install gimp filezilla 
 
-sudo apt-get install unison openssh-server 
+sudo apt-get install grisbi 
 
-sudo apt-get install grisbi hplip-gui
+sudo apt-get install python-pip && sudo pip install -U subliminal
 
-sudo apt-get install kuser (nouvelle GUI edition des users / groups pour KUbuntu)
-
-=> kdesudo kuser      et se mettre dans le groups vboxusers pour avoir l'USB dans Virtualbox
-
-Play encrypted DVDs: [doc here](https://help.ubuntu.com/community/RestrictedFormats/PlayingDVDs)
-* sudo apt-get install libdvdread4
-* sudo /usr/share/doc/libdvdread4/install-css.sh
-
+## Libreoffice
+* installer http://www.dicollecte.org/grammalecte/telecharger.php[dictionnaire et grammaire]
 Install french dictionnary and grammatical checks on an english Ubuntu:
 * http://extensions.libreoffice.org/extension-center/dictionnaires-francais
-* http://www.dicollecte.org/grammalecte/telecharger.php
 
 ### Problems & solutions
  to solve colorized/blue videos in Gwenview, change the video backend
@@ -35,13 +28,6 @@ Install french dictionnary and grammatical checks on an english Ubuntu:
 
  PDFshuffler can t write some PDF (error: "EOF marker not found"). You have to patch pyPDF as described here:
  https://bugs.launchpad.net/ubuntu/+source/pdfshuffler/+bug/656382
-
-#### Need to change Ubuntu version Muon "software sources" for one supported by those PPA:
-###### Handbrake
-sudo add-apt-repository ppa:stebbins/handbrake-releases && sudo apt-get update && sudo apt-get install handbrake-cli handbrake-gtk libavcodec-extra-53
-###### Periscope
-sudo add-apt-repository ppa:patrick-dessalle/ppa
-sudo apt-get install python-periscope zenity
 
 
 ## Optionnal
@@ -62,5 +48,23 @@ Don’t forget to inform KDM that you are using GRUB2 (it’s needed!). Just sel
 * sudo vi /etc/ushare.conf
 * https://bugs.launchpad.net/ubuntu/+source/ushare/+bug/228929
 
-## Libreoffice
-* installer +http://www.dicollecte.org/grammalecte/telecharger.php[dictionnaire et grammaire]+
+## Misc not always necessary
+
+
+sudo apt-get install unison openssh-server p7zip-full plasma-widget-milou inotify-tools rdiff-backup hplip-gui
+
+sudo apt-get install kuser (nouvelle GUI edition des users / groups pour KUbuntu)
+
+=> kdesudo kuser      et se mettre dans le groups vboxusers pour avoir l'USB dans Virtualbox
+
+Play encrypted DVDs: [doc here](https://help.ubuntu.com/community/RestrictedFormats/PlayingDVDs)
+* sudo apt-get install libdvdread4
+* sudo /usr/share/doc/libdvdread4/install-css.sh
+
+
+#### Need to change Ubuntu version Muon "software sources" for one supported by those PPA:
+###### Handbrake
+sudo add-apt-repository ppa:stebbins/handbrake-releases && sudo apt-get update && sudo apt-get install handbrake-cli handbrake-gtk libavcodec-extra-53
+###### Periscope
+sudo add-apt-repository ppa:patrick-dessalle/ppa
+sudo apt-get install python-periscope zenity
