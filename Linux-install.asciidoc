@@ -156,24 +156,24 @@ le mieux est, apres une nouvelle install, d'aller changer l'uuid du disque ayant
 ==== xbindkeysrc
 A aprtir de Ubuntu 8.10 (Intrepid Ibex) btnx ne fonctionne plus...
 Donc il faut installer 
-sudo apt-get install xbindkeys xbindkeys-config xvkbd
+sudo apt-get install xbindkeys xbindkeys-config xte       (plus besoin de xvkbd ???)
 
 sudo kate /home/francois/.xbindkeysrc
 
 	#CTRL+W
-#"/usr/bin/xvkbd -xsendevent -text "\[Control_L]\[w]""
-#   b:10
+	#"/usr/bin/xvkbd -xsendevent -text "\[Control_L]\[w]""
+	#   b:10
+	
+	#ALT+F4 requires -xtest instead of -xsendevent (maybe because intercepted by kenel ???)
+	#ALT+F4
+	#"/usr/bin/xvkbd -xtest -text "\[Alt]\[F4]""
+	#  m:0x0 + b:14
 
-#ALT+F4 requires -xtest instead of -xsendevent (maybe because intercepted by kenel ???)
-#ALT+F4
-#"/usr/bin/xvkbd -xtest -text "\[Alt]\[F4]""
-#  m:0x0 + b:14
-
-"xte 'keydown Alt_L' 'key F4' 'keyup Alt_L'"
-  m:0x0 + b:14
+	"xte 'keydown Alt_L' 'key F4' 'keyup Alt_L'"
+	  m:0x0 + b:14
   
-"xte 'keydown Control_L' 'key w' 'keyup Control_L'"
-   b:10
+	"xte 'keydown Control_L' 'key w' 'keyup Control_L'"
+	   b:10
 
 Lancer XBindKeys automatiquement: sous Gnome, ajoutez xbindkeys dans Système/Préférences/Sessions
 
