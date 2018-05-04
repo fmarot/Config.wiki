@@ -1,5 +1,6 @@
 = Home important files
 == Firefox shortcuts
+
 /home/francois/.local/share/applications/
 
 = Eclipse
