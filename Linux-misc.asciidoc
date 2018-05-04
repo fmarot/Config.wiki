@@ -1,3 +1,7 @@
+= Home important files
+== Firefox shortcuts
+/home/francois/.local/share/applications/
+
 = Eclipse
 
 On Kubuntu, with Eclipse >= Eclipse Luna (4.4), you have to force the use of GTK 2 instead of 3. In elcipse.ini add (in the middle of other options, not at end):
