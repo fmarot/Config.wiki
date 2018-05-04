@@ -6,7 +6,7 @@
 * Virtualbox extension pack matching the installed Virtualbox version: [here](http://download.virtualbox.org/virtualbox/). Then import in "Preferences" --> "Extensions". In order to have USB you may have to put yourself in the 'vboxusers' group
 * https://www.dropbox.com/install[Dropbox]
 
-sudo apt-get install xbindkeys xbindkeys-config xvkbd
+sudo apt-get install xbindkeys xbindkeys-config xautomation      # before xte in xautomation, xvkbd was used to simulate keys
 
 sudo apt-get install meld kompare vlc 
 
