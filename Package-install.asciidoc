@@ -14,7 +14,9 @@ sudo apt-get install gimp filezilla
 
 sudo apt-get install grisbi 
 
-sudo apt-get install python-pip && sudo pip install -U subliminal
+sudo apt-get install python-pip && sudo pip install -U subliminal     ou      sudo -H pip install subliminal
+=> to test subliminal, start a new console to have updated env & PATH
+
 
 ## Libreoffice
 * installer http://www.dicollecte.org/grammalecte/telecharger.php[dictionnaire et grammaire]
