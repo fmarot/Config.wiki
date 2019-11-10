@@ -154,26 +154,31 @@ le mieux est, apres une nouvelle install, d'aller changer l'uuid du disque ayant
 	UUID=a7537310-5b6e-4bb3-bfa3-23b2d0f3f24c /media/Linux2    ext4    errors=remount-ro 0       2
 
 ==== xbindkeysrc
-A aprtir de Ubuntu 8.10 (Intrepid Ibex) btnx ne fonctionne plus...
+Sur Arch/Manjaro il faut installer
+* xbindkeys
+* xautomation
+
+
+A a prtir de Ubuntu 8.10 (Intrepid Ibex) btnx ne fonctionne plus...
 Donc il faut installer 
 sudo apt-get install xbindkeys xbindkeys-config xte       (plus besoin de xvkbd ???)
 
 sudo kate /home/francois/.xbindkeysrc
 
-	#CTRL+W
-	#"/usr/bin/xvkbd -xsendevent -text "\[Control_L]\[w]""
-	#   b:10
-	
-	#ALT+F4 requires -xtest instead of -xsendevent (maybe because intercepted by kenel ???)
-	#ALT+F4
-	#"/usr/bin/xvkbd -xtest -text "\[Alt]\[F4]""
-	#  m:0x0 + b:14
+#CTRL+W
+#"/usr/bin/xvkbd -xsendevent -text "\[Control_L]\[w]""
+#   b:10
 
-	"xte 'keydown Alt_L' 'key F4' 'keyup Alt_L'"
-	  m:0x0 + b:14
+#ALT+F4 requires -xtest instead of -xsendevent (maybe because intercepted by kenel ???)
+#ALT+F4
+#"/usr/bin/xvkbd -xtest -text "\[Alt]\[F4]""
+#  m:0x0 + b:14
+
+"xte 'keydown Alt_L' 'key F4' 'keyup Alt_L'"
+  m:0x0 + b:14 + Release
   
-	"xte 'keydown Control_L' 'key w' 'keyup Control_L'"
-	   b:10
+"xte 'keydown Control_L' 'usleep 50' 'keyup Control_L' 'usleep 50' 'keydown Control_L' 'usleep 50' 'key w' 'usleep 50' 'keyup Control_L'"
+   b:10
 
 Lancer XBindKeys automatiquement: sous Gnome, ajoutez xbindkeys dans Système/Préférences/Sessions
 
