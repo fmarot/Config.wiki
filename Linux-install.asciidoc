@@ -168,6 +168,7 @@ sudo apt-get install xbindkeys xbindkeys-config xte       (plus besoin de xvkbd 
 sudo kate /home/francois/.xbindkeysrc
 
 ++
+
 #CTRL+W
 #"/usr/bin/xvkbd -xsendevent -text "\[Control_L]\[w]""
 #   b:10
@@ -183,8 +184,10 @@ sudo kate /home/francois/.xbindkeysrc
 "xte 'keydown Control_L' 'usleep 50' 'keyup Control_L' 'usleep 50' 'keydown Control_L' 'usleep 50' 'key w' 'usleep 50' 'keyup Control_L'"
    b:10
 
-Lancer XBindKeys automatiquement: sous Gnome, ajoutez xbindkeys dans Système/Préférences/Sessions
 ++
+
+Lancer XBindKeys automatiquement: sous Gnome, ajoutez xbindkeys dans Système/Préférences/Sessions
+
 
 ==== KDE Desktop
 
