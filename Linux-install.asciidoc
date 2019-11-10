@@ -154,17 +154,20 @@ le mieux est, apres une nouvelle install, d'aller changer l'uuid du disque ayant
 	UUID=a7537310-5b6e-4bb3-bfa3-23b2d0f3f24c /media/Linux2    ext4    errors=remount-ro 0       2
 
 ==== xbindkeysrc
+
 Sur Arch/Manjaro il faut installer
+
 * xbindkeys
 * xautomation
 
 
-A a prtir de Ubuntu 8.10 (Intrepid Ibex) btnx ne fonctionne plus...
+A a pàrtir de Ubuntu 8.10 (Intrepid Ibex) btnx ne fonctionne plus...
 Donc il faut installer 
 sudo apt-get install xbindkeys xbindkeys-config xte       (plus besoin de xvkbd ???)
 
 sudo kate /home/francois/.xbindkeysrc
 
+++
 #CTRL+W
 #"/usr/bin/xvkbd -xsendevent -text "\[Control_L]\[w]""
 #   b:10
@@ -181,7 +184,7 @@ sudo kate /home/francois/.xbindkeysrc
    b:10
 
 Lancer XBindKeys automatiquement: sous Gnome, ajoutez xbindkeys dans Système/Préférences/Sessions
-
+++
 
 ==== KDE Desktop
 
