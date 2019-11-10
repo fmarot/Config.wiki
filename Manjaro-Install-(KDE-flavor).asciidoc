@@ -9,7 +9,7 @@ For mouse additional keys
 * pamac -S xbindkeys
 * pamac -S xautomation
 
-add xbindkey to session startup in: settings --> startup and shutdown --> Autostart --> desktop file
+add xbindkeys to session startup in: settings --> startup and shutdown --> Autostart --> desktop file
 
 $HOME/.xbindkeysrc
 [source,shell]
