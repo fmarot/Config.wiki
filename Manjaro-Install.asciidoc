@@ -1,10 +1,14 @@
+To install in UEFI
+
+* boot from USB medium through UEFI
+* create a specific FAT partition (300MO ?) with the specific UEFI flag ("esp" + "boot") and mount in /boot/efi
+
+
 
 For mouse additional keys
 
 * pamac -S xbindkeys
 * pamac -S xautomation
-
-
 
 $HOME/.xbindkeysrc
 [source,shell]
