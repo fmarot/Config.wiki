@@ -4,11 +4,12 @@ To install in UEFI
 * create a specific FAT partition (300MO ?) with the specific UEFI flag ("esp" + "boot") and mount in /boot/efi
 
 
-
 For mouse additional keys
 
 * pamac -S xbindkeys
 * pamac -S xautomation
+
+add xbindkey to session startup in: settings --> startup and shutdown --> Autostart --> desktop file
 
 $HOME/.xbindkeysrc
 [source,shell]
@@ -29,3 +30,4 @@ $HOME/.xbindkeysrc
    b:10
 ----
 
+Dropbox can be installed manually after enabling AUR in pamac's GUI
