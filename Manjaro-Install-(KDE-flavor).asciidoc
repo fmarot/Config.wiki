@@ -1,8 +1,11 @@
+= Installation
+
 To install in UEFI
 
 * boot from USB medium through UEFI
 * create a specific FAT partition (300MO ?) with the specific UEFI flag ("esp" + "boot") and mount in /boot/efi
 
+= Mouse
 
 For mouse additional keys
 
@@ -30,4 +33,32 @@ $HOME/.xbindkeysrc
    b:10
 ----
 
+= Sound
+
+Switch left / right channels thanks to Pulse audio
+
+Problem is my speackers are wrongly connected. And wrong left/rith audio is disturbing in games (like Metro Last Light for exemple). Solution is to configure pulse (and alsa to use pulse as alsa is used by the Metro game):
+
+/etc/pulse/default.pa (use sudo)
+[source,shell]
+----
+load-module module-remap-sink sink_name=reverse-stereo master=1 channels=2 master_channel_map=front-right,front-left channel_map=front-left,front-right
+set-default-sink reverse-stereo
+----
+
+Then restart the service:
+----
+sudo service pulseaudio restart
+pulseaudio --kill
+pulseaudio --start
+----
+
+Test your stereo speakers:
+----
+    speaker-test -c2 -l1 -twav
+----
+
+= Packages
+
 Dropbox can be installed manually after enabling AUR in pamac's GUI
+
