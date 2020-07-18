@@ -23,6 +23,70 @@ BACKSPACE="guess"
 
 = Mouse
 
+== New Wireless MX Master 3
+
+install git version of logiops from AUR
+
+/etc/logid.cfg
+[source,json]
+----
+devices: ({
+
+  name: "Wireless Mouse MX Master 3";
+
+  // A lower threshold number makes the wheel switch to free-spin mode
+  // quicker when scrolling fast.
+  smartshift: { on: true; threshold: 5; };
+
+  hiresscroll: { hires: true; invert: false; target: false; };
+
+  // Higher numbers make the mouse more sensitive (cursor moves faster),
+  // 4000 max for MX Master 3.
+  dpi: 1500;
+
+  buttons: (/*
+	{	// Next button
+	    cid: 0x53;
+	    action =
+	    {
+			type: "Keypress";
+			keys: ["KEY_X"];
+	    };
+	},
+	{
+		// Previous button
+		cid: 0x56;
+		action =
+		{
+			type :  "Keypress";
+			keys: ["KEY_Z"];
+		};
+	},*/
+    // thumb button
+    {
+	    cid: 0xc3;
+	    action =
+	    {
+			type: "Keypress";
+			keys: ["KEY_LEFTALT", "KEY_F4"];
+	    };
+	},
+    // top button
+    {
+	    cid: 0xc4;
+	    action =
+	    {
+			type: "Keypress";
+			keys: ["KEY_LEFTCTRL", "KEY_Z"];
+			
+	    };
+	}
+  );
+});
+----
+
+== Old MX 1000
+
 To configure double click instead of single one, go to System Settings --> General behavior --> click behavior
 
 For mouse additional keys
