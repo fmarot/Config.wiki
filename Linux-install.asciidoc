@@ -188,6 +188,8 @@ sudo kate /home/francois/.xbindkeysrc
 
 Lancer XBindKeys automatiquement: sous Gnome, ajoutez xbindkeys dans Système/Préférences/Sessions
 
+Must install 'xev' in order to know the code for each button.
+
 
 ==== KDE Desktop
 
