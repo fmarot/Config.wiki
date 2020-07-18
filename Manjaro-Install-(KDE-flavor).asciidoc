@@ -28,7 +28,7 @@ BACKSPACE="guess"
 install git version of logiops from AUR
 
 /etc/logid.cfg
-[source,json]
+[source]
 ----
 devices: ({
 
