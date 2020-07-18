@@ -1,4 +1,26 @@
-# Install
+# Softs to install
+
+On a new windows computer:
+
+* set one as admin user
+
+Then install (with chocolatey):
+* chocolatey
+* winmerge
+* notepadpp
+* 7 zip
+* alt drag
+** high dpi problems: https://github.com/stefansundin/altdrag/issues/7
+* meld
+* QTTabBar
+* vlc
+* sdkman
+* server plantuml
+* Eclipse (not with Chocolatey)
+* git freshbing
+
+
+# Partition
 Pour supprimer les partitions à l'install de Windows (Vista)
 At the first setup screen (Language, Keyboard, etc.) press SHIFT+F10. This will open a command prompt window.
 Enter the following diskpart commands to create a partition.
