@@ -9,6 +9,10 @@ Solution is:
 and make sure the following line is ordered as:
 `inode/directory=kde4-dolphin.desktop;kde4-gwenview.desktop;kde4-k4dirstat.desktop;`
 
+=== Dolphin: unable to access phone content through MTP
+
+just remove the `gvfs-mtp` package
+
 === Switch left / right channels thanks to Pulse audio
 Problem is my speackers are wrongly connected. And wrong left/rith audio is disturbing in games (like Metro Last Light for exemple).
 Solution is to configure pulse (and alsa to use pulse as alsa is used by the Metro game):
