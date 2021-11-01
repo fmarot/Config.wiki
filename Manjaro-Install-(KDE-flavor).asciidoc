@@ -152,5 +152,14 @@ Test your stereo speakers:
 * Dropbox can be installed manually after enabling AUR in pamac's GUI
 * https://github.com/jeromerobert/pdfarranger[pdfarranger] is in AUR and is the successor of pdfshuffler I used to use on Ubuntu
 
- 
+= HP Device manager
+
+in order to scan add in config:
+----
+    hp-scan --mode=color --size=A4 -r $QUALITY --output=$OUTPUT_FILE -dhpaio:/net/HP_LaserJet_MFP_M129-M134?ip=192.168.1.100
+----
+
+
+
+
 
