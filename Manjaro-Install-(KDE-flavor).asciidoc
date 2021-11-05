@@ -168,7 +168,7 @@ UUID=93d8ff0b-a6c5-421c-93ba-df686a53c579 /              ext4    defaults,noatim
 UUID=a26cbe2f-6c61-41aa-90d9-b664e6497f31 /home          ext4    defaults,noatime 0 2
 tmpfs                                     /tmp           tmpfs   defaults,noatime,mode=1777 0 0
 UUID=11b4f854-e6c7-4456-9267-9a030130e5d5 /home/data2    btrfs   defaults,noatime 0 2
-//freebox-server.local/Disque\040dur /mnt/freebox          cifs    _netdev,nofail,username=freebox,password=classiXXX00 0 0
+//freebox-server.local/Disque\040dur /mnt/freebox          cifs    _netdev,nofail,username=freebox,password=classiXXX00,file_mode=0777,dir_mode=0777,vers=2.0 0 0
 ----
 
 
