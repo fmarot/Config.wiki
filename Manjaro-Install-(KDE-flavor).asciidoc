@@ -5,6 +5,18 @@ To install in UEFI
 * boot from USB medium through UEFI
 * create a specific FAT partition (300MO ?) with the specific UEFI flag ("esp" + "boot") and mount in /boot/efi
 
+== boot problemes
+
+I encountered bizarre problems after removing a hard disk then replugging it, Manjaro dod not boot again.
+I used "detect EFI bootloaders" feature of the Manjaro bootable USB key.
+It detected the Manajaro EFI bootloaders and I was able to boot Manajaro as usual.
+To repair it, start as explained and run:
+
+`sudo grub-install --target=x86_64-efi --efi-directory=/boot/efi --bootloader-id=manjaro --recheck` (???? why ?!)
+
+Then configure UEFI to start with Manjaro disk in Bios
+
+
 = Keyboard
 
 Il faut choisir "french alternative" (et surtout pas "no dead key")
